@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form & Fragrance | The shape of you, the scent of you.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #F5EFE6; color: #2C2C2C; font-family: 'Inter', sans-serif; margin: 0; }
+   .font-serif { font-family: 'Playfair Display', serif; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 24px; border-bottom: 1px solid #EAD8D3;
+      position: sticky; top: 0; background: #F5EFE6; z-index: 50;
+    }
+
+   .btn {
+      background: #2C2C2C; color: #F5EFE6; padding: 10px 20px;
+      border-radius: 999px; border: none; cursor: pointer; font-weight: 500;
+    }
+   .btn:hover { background: #C4A5A0; }
+
+   .btn-rose {
+      width: 100%; background: #C4A5A0; color: white; padding: 12px;
+      border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; font-weight: 500;
+    }
+   .btn-rose:disabled { background: #ccc; cursor: not-allowed; }
+
+   .card {
+      background: white; padding: 16px; border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+   .accent { color: #C4A5A0; }
+   .grid { display: grid; gap: 24px; padding: 24px; }
+    @media(min-width: 768px) {.grid { grid-template-columns: repeat(3, 1fr); } }
+
+    img { width: 100%; border-radius: 12px; aspect-ratio: 3/4; object-fit: cover; }
+
+    #cart {
+      position: fixed; top: 80px; right: 20px; background: white; padding: 20px;
+      border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 90%; max-width: 340px; display: none; z-index: 100;
+    }
+
+   .cart-item { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+   .qty-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0; }
+   .qty-btn { background: #EAD8D3; border: none; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 18px; }
+   .stock { font-size: 12px; color: #666; }
+   .sold-out { color: #C0392B; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1 class="font-serif" style="font-size: 22px; margin: 0;">Form & Fragrance</h1>
+    <button onclick="toggleCart()" class="btn">Cart (<span id="cart-count">0</span>)</button>
+  </nav>
+
+  <div id="cart">
+    <h3 class="font-serif" style="margin-top:0">Your Cart</h3>
+    <div id="cart-items"></div>
+    <p style="font-weight: 600; margin-top: 12px; border-top: 1px solid #eee; padding-top: 10px;">
+      Total: K <span id="cart-total">0</span>
+    </p>
+    <button onclick="checkout()" class="btn-rose">Checkout on WhatsApp</button>
+  </div>
+
+  <section style="text-align: center; padding: 80px 20px;">
+    <h2 class="font-serif" style="font-size: 42px; margin: 0 0 10px 0;">Form & Fragrance</h2>
+    <p class="accent" style="font-style: italic; font-size: 18px; margin-bottom: 30px;">"The shape of you, the scent of you."</p>
+    <a href="#shop" class="btn">Shop the Collection</a>
+  </section>
+
+  <section id="shop" class="grid">
+    <h3 class="font-serif" style="text-align: center; font-size: 32px; grid-column: 1/-1; margin:0">Featured</h3>
+
+    <!-- PRODUCT 1 -->
+    <h2> MANASIK</h2>
+    <div class="card" id="prod-1">
+      <img src="https://i.postimg.cc/HWyz0ZZP/20260604-132201.jpg" alt="DUBAI CHOCOLATE"/>
+      <h4 class="font-serif" style="font-size: 20px; margin: 12px 0 4px 0;">DUBAI CHOCOLATE</h4>
+      <p style="font-size: 14px; color: #666; margin: 0 0 8px 0;">Sweet • Long Lasting • 100ml</p>
+      <p class="stock" id="stock-text-1">In Stock: <span id="stock-1">5</span></p>
+      <p style="font-weight: 600; font-size: 20px; margin: 8px 0;">K 180</p>
+      <div class="qty-controls" id="qty-div-1">
+        <button class="qty-btn" onclick="changeQty(1, -1)">-</button>
+        <span id="qty-1" style="font-weight:600">1</span>
+        <button class="qty-btn" onclick="changeQty(1, 1)">+</button>
+      </div>
+      <button id="btn-1" onclick="addToCart(1, 'DUBAI CHOCOLATE', 180, 5)" class="btn-rose">Add to Cart</button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="card" id="prod-2">
+      <img src="https://i.postimg.cc/zvV1Mw95/20260604-132550.jpghttps://i.postimg.cc/zvV1Mw95/20260604-132550.jpg" alt="Perfume"/>
+      <h4 class="font-serif" style="font-size: 20px; margin: 12px 0 4px 0;">Ameerat Al Arais</h4>
+      <p style="font-size: 14px; color: #666; margin: 0 0 8px 0;">oud • Masculine • 100ml •</p>
+      <p class="stock" id="stock-text-2">In Stock: <span id="stock-2">0</span></p>
+      <p style="font-weight: 600; font-size: 20px; margin: 8px 0;">K 140</p>
+      <div class="qty-controls" id="qty-div-2">
+        <button class="qty-btn" onclick="changeQty(2, -1)">-</button>
+        <span id="qty-2" style="font-weight:600">1</span>
+        <button class="qty-btn" onclick="changeQty(2, 1)">+</button>
+      </div>
+      <button id="btn-2" onclick="addToCart(2, 'AMEERAT AL ARAIS', 1200, 0)" class="btn-rose">Add to Cart</button>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="card" id="prod-3">
+      <img src="https://i.postimg.cc/BbTwmMgS/20260604-132248.jpg" alt="Set"/>
+      <h4 class="font-serif" style="font-size: 20px; margin: 12px 0 4px 0;">MANASIK</h4>
+      <p style="font-size: 14px; color: #666; margin: 0 0 8px 0;">Mature + feminine• long lasting• 100ml •</p>
+      <p class="stock" id="stock-text-3">In Stock: <span id="stock-3">3</span></p>
+      <p style="font-weight: 600; font-size: 20px; margin: 8px 0;">K 190</p>
+      <div class="qty-controls" id="qty-div-3">
+        <button class="qty-btn" onclick="changeQty(3, -1)">-</button>
+        <span id="qty-3" style="font-weight:600">1</span>
+        <button class="qty-btn" onclick="changeQty(3, 1)">+</button>
+      </div>
+      <button id="btn-3" onclick="addToCart(3, 'HAYATTI ANA', 190, 3)" class="btn-rose">Add to Cart</button>
+    </div>
+  </section>
+
+  <section style="background: white; padding: 60px 20px; text-align: center;">
+    <h3 class="font-serif" style="font-size: 32px;">About Form & Fragrance</h3>
+    <p style="max-width: 600px; margin: auto; color: #444; line-height: 1.6;">
+      An affordable store for students and anyone inrerested in great quality clothing. Mary prides herself in finding confidence boosting quality everything so you never have to compromise. Shop with Form and Define your Aura.
+  
+  </p>
+  </section>
+
+  <h3> CONTACT DETAILS</h3>
+  <p>instagram: @Form.andFragrance</p>
+    
+  <p>WhatsApp: +260776233116
+    
+  <p>phone number: +260776233116/+260967477655
+    
+  <p>tiktok: @Maryyakunta</p>
+  <footer style="padding: 40px 20px; text-align: center; border-top: 1px solid #EAD8D3; font-size: 14px;">
+    <p>© 2026 Form & Fragrance. Lusaka, Zambia.</p>
+  </footer>
+
+<script>
+  let cart = [];
+  let quantities = {1:1, 2:1, 3:1};
+
+  // STEP 1: PUT YOUR WHATSAPP NUMBER HERE
+  // Format: 260 + your number without the 0. Example: 0977 623 311 = 260977623311
+  const WHATSAPP_NUMBER = "260776233116";
+
+  function checkStock() {
+    [1,2,3].forEach(id => {
+      let stock = parseInt(document.getElementById(`stock-${id}`).innerText);
+      if(stock <= 0) {
+        document.getElementById(`btn-${id}`).disabled = true;
+        document.getElementById(`btn-${id}`).innerText = "Sold Out";
+        document.getElementById(`stock-text-${id}`).innerHTML = '<span class="sold-out">Sold Out</span>';
+        document.getElementById(`qty-div-${id}`).style.display = 'none';
+      }
+    });
+  }
+
+  function changeQty(id, change) {
+    let stock = parseInt(document.getElementById(`stock-${id}`).innerText);
+    quantities[id] += change;
+    if(quantities[id] < 1) quantities[id] = 1;
+    if(quantities[id] > stock) quantities[id] = stock;
+    document.getElementById(`qty-${id}`).innerText = quantities[id];
+  }
+
+  function addToCart(id, name, price, stock) {
+    let qty = quantities[id];
+    let existing = cart.find(item => item.id === id);
+    if(existing) {
+      if(existing.qty + qty > stock) { alert("Not enough stock!"); return; }
+      existing.qty += qty;
+    } else {
+      cart.push({id, name, price, qty});
+    }
+    updateCart();
+    alert(`${qty} x ${name} added to cart!`);
+    quantities[id] = 1;
+    document.getElementById(`qty-${id}`).innerText = 1;
+  }
+
+  function updateCart() {
+    let totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cart-count').innerText = totalItems;
+    let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    document.getElementById('cart-total').innerText = total.toLocaleString();
+
+    let itemsHTML = '';
+    cart.forEach(item => {
+      itemsHTML += `<div class="cart-item"><span>${item.name} x${item.qty}</span><span>K ${(item.price * item.qty).toLocaleString()}</span></div>`;
+    });
+    document.getElementById('cart-items').innerHTML = itemsHTML || '<p style="font-size:14px; color:#666">Cart is empty</p>';
+  }
+
+  function toggleCart() {
+    let cartDiv = document.getElementById('cart');
+    cartDiv.style.display = cartDiv.style.display === 'block'? 'none' : 'block';
+  }
+
+  function checkout() {
+    if(cart.length === 0) { alert("Your cart is empty"); return; }
+    if(WHATSAPP_NUMBER === "260776233116" && WHATSAPP_NUMBER.length < 11) {
+      alert("Please add your real WhatsApp number in the code first!");
+      return;
+    }
+
+    let message = "Hi Form & Fragrance! I want to order:%0A%0A";
+    cart.forEach(item => {
+      message += `• ${item.name} x${item.qty} - K${(item.price * item.qty).toLocaleString()}%0A`;
+    });
+    let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    message += `%0ATotal: K${total.toLocaleString()}`;
+
+    // THIS IS THE FIXED LINK FOR PHONES
+    window.location.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${message}`;
+  }
+
+  checkStock();
+</script>
+
+</body>
+</html>
